@@ -1,7 +1,7 @@
 # AL09: Explainable Resource Ranking and Integrity
 
 Name: [Jonah Troxel]
-Partner(s): [Garrett Hickie]
+Partner(s): [Garrett, Sarah]
 My contribution: [because of some the strange schedule we all work somewhat separately on each stage, however I used Sarah's tests]
 
 ## Run
