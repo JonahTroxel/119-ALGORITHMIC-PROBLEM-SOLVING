@@ -50,16 +50,15 @@ def binary_search(records, target, key=id_key):
     return None, trace
 
 
-def sort_records(records):
+def sort_records(records, key=id_key):
     """Return a new list of records sorted by the given key."""
     changes = 1
+    tickets = records.copy()
     while changes != 0:
-        tickets = records
         changes = 0
         for i in range(len(tickets)):
-            if tickets[i]["id"] < tickets[i-1]["id"] and i > 0:
+            if key(tickets[i]) < key(tickets[i-1]) and i > 0:
                 tickets[i], tickets[i-1] = tickets[i-1], tickets[i]
-                i += 1
                 changes += 1
     return tickets
 # TUESDAY CHECKPOINT - Verify the contract and preserve an independent submission.
@@ -74,16 +73,15 @@ def main():
     # Use category_key with a category-ordered view for repeated category account.
     # Accept any matching category record, not necessarily the same position.
 
-    # changes = 1
-    # while changes != 0:
-    #     tickets = TICKETS
-    #     changes = 0
-    #     for i in range(len(tickets)):
-    #         if tickets[i]["id"] < tickets[i-1]["id"] and i > 0:
-    #             tickets[i], tickets[i-1] = tickets[i-1], tickets[i]
-    #             i += 1
-    #             changes += 1
-    tickets = sort_records(TICKETS)
+    changes = 1
+    tickets = TICKETS.copy()
+    while changes != 0:
+        changes = 0
+        for i in range(len(tickets)):
+            if id_key(tickets[i]) < id_key(tickets[i-1]) and i > 0:
+                tickets[i], tickets[i-1] = tickets[i-1], tickets[i]
+                changes += 1
+    tickets = sort_records(TICKETS, key=id_key)
     answer, trace = linear_search(tickets, "T403", key=id_key)
     print(f"Linear search T403: {answer} \ntrace: {trace}")
     
@@ -110,7 +108,6 @@ def main():
     # TUESDAY: finish the boundary/duplicate/nonmutation tests and short README.
     # Run the final personal week_04/AL04 copy before submitting its repo URL.
     # Copy completed functions into AL05 later; preserve this submitted snapshot.
-    print("AL04 starter: begin with Monday's linear search.")
 
 
 if __name__ == "__main__":
