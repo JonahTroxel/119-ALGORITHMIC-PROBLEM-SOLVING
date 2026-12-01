@@ -4,6 +4,7 @@ from ticket_data import TICKETS
 from search_support import id_key, days_key
 from pipeline_support import select_open_tickets
 from ticket_display import show_ticket, show_tickets
+from search_algorithms import linear_search, binary_search
 
 # After preparing your local search_algorithms.py, add its search imports here.
 # Copy your AL04 functions/imports, or use the instructor-released recovery module.
@@ -49,7 +50,11 @@ def build_views(records, minimum_days=4):
     # Use your insertion sort with days_key to build the display view.
     # Use sorted with id_key to build the separate binary-search view.
     # Return the three lists; do not copy records or edit their fields.
-    raise NotImplementedError("Connect selection to two purposeful orderings.")
+    selected = [r for r in records if r["status"] == "open" and r["days_open"] >= minimum_days]
+    display = insertion_sort(selected, key=days_key)[0]
+    search = sorted(selected, key=id_key)
+    return selected, display, search
+    #raise NotImplementedError("Connect selection to two purposeful orderings.")
 
 
 def main():
@@ -64,7 +69,11 @@ def main():
     # Rebuild from TICKETS at minimum_days=7, then 8, to show revised/empty results.
     # Keep app output readable; put short workload/copy/change notes in README.md.
     # Test and submit the complete personal week_04/AL05 folder independently.
-    print("AL05 starter: begin with Tuesday's stable insertion sort.")
+    selected, display, search = build_views(TICKETS, minimum_days=4)
+    print(f"Selected: {[r['id'] for r in selected]}")
+    print(f"Display: {[r['id'] for r in display]}")
+    print(f"Search: {[r['id'] for r in search]}")
+    # print("AL05 starter: begin with Tuesday's stable insertion sort.")
 
 
 if __name__ == "__main__":
