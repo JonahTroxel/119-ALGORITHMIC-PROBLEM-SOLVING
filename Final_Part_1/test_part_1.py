@@ -4,9 +4,9 @@ from copy import deepcopy
 from task_a_badge_scans import duplicate_badges_scan, duplicate_badges_set
 from task_b_service_routes import find_route
 from task_c_support_ranking import rank_support
-from assessment_data import GOAL, SCANS, GRAPH, RESOURCES, PROFILE, START, WEIGHTS
+from assessment_data import GOAL, SCANS, GRAPH, RESOURCES, PROFILE, START, WEIGHTS, LIMIT
 
-TEST_TASK = "C"  # Select "A", "B", "C", or "ALL" for the work you are checking.
+TEST_TASK = "ALL"  # Select "A", "B", "C", or "ALL" for the work you are checking.
 
 
 def test_a_empty_input():
@@ -50,14 +50,26 @@ def test_b_boundaries_and_preservation():
 def test_c_rankings_and_scores():
     """Check late candidates, an independent denominator and the exact tie."""
     # Suggested: 4-5 logical test cases; combine assertions as useful.
-    raise NotImplementedError("Complete these tests using the task contracts and practice.")
+    assert rank_support(RESOURCES, PROFILE, WEIGHTS, LIMIT) is not None
+    assert rank_support(RESOURCES, PROFILE, WEIGHTS, len(RESOURCES)) is not None
+    assert rank_support(RESOURCES, PROFILE, WEIGHTS, 0) == []
+    assert rank_support(RESOURCES, PROFILE, WEIGHTS, 1) is not None
+    assert rank_support([{ "id": 2, "title": "", "tags": {"tag_1", "tag_2"} }, { "id": 1, "title": "blah",  "tags": {"tag_1", "tag_2"} }], PROFILE, WEIGHTS, 2) == [{'id': 1, 'title': 'blah', 'score': 0.0, 'matched': [], 'contributions': {}, 'union_weight': 6}, {'id': 2, 'title': '', 'score': 0.0, 'matched': [], 'contributions': {}, 'union_weight': 6}]
+    #print(rank_support([{ "id": 2, "title": "", "tags": {"tag_1", "tag_2"} }, { "id": 1, "title": "blah",  "tags": {"tag_1", "tag_2"} }], PROFILE, WEIGHTS, 2))
+    #raise NotImplementedError("Complete these tests using the task contracts and practice.")
 
 
 def test_c_boundaries_and_preservation():
     """Check result limits, missing tags and unchanged source inputs."""
     # Suggested: 6-8 logical test cases; combine assertions as useful.
-    
-    raise NotImplementedError("Complete these tests using the task contracts and practice.")
+    assert rank_support(RESOURCES, PROFILE, WEIGHTS, LIMIT) is not None
+    assert rank_support(RESOURCES, PROFILE, WEIGHTS, 0) == []
+    assert rank_support(RESOURCES, PROFILE, WEIGHTS, 1) is not None
+    assert rank_support([], PROFILE, WEIGHTS, LIMIT) == []
+    assert rank_support(RESOURCES, PROFILE, WEIGHTS, len(RESOURCES)) is not None
+    assert rank_support(RESOURCES, PROFILE, WEIGHTS, LIMIT) == rank_support(RESOURCES, PROFILE, WEIGHTS, LIMIT)  # idempotence check
+    pass
+    #raise NotImplementedError("Complete these tests using the task contracts and practice.")
 
 
 def main():

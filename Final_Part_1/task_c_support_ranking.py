@@ -17,7 +17,7 @@ def rank_support(resources, profile, weights, k):
     profile_tags = set(profile)
     rows = []
     for resource in resources[:k]:
-        resource_tags = tags_for(resource)
+        resource_tags = tags_for(resource) or set()
         matched = resource_tags & profile_tags
         union = resource_tags | profile_tags
         contributions = {}
@@ -27,7 +27,7 @@ def rank_support(resources, profile, weights, k):
             contributions[tag] = weight
             numerator += weight
         denominator = 0
-        for tag in sorted(profile_tags):
+        for tag in sorted(union):
             denominator += weights.get(tag, 1)
         if denominator == 0:
             score = 0.0

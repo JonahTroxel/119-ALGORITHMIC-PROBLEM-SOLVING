@@ -10,13 +10,13 @@ def tags_for(resource):
     if not result:
         return None
     else:
-        return result
+        return set(result)
 
 
 def validate_weights(weights):
     """Reject nonnumeric, Boolean, negative or nonfinite weights with ValueError."""
     # TODO: Complete or adapt the corresponding practice helper.
-    for w in weights:
+    for w in weights.values():
         if not isinstance(w, (int, float)) or isinstance(w, bool) or w < 0 or not isfinite(w):
             raise ValueError(f"Invalid weight: {w}")
     return True
